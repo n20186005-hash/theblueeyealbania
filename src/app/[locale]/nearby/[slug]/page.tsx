@@ -4,6 +4,30 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { nearby, nearbySlugs, nearbyAssets, nearbyVisit, nearbyCategories, type NearbySlug } from '@/lib/nearby';
 import { siteConfig, hreflangLocale } from '@/config/site';
+// Shared across locales. Coordinates also serve as the fallback for clients without Place ID support.
+const mapPins: Record<string, { id: string; point: string; feature: string; label: string } | undefined> = {
+  'saranda-synagogue': { id: 'ChIJK9ardfkUWxMRnR3Vj29b6CA', point: '39.8747311,20.0065893', feature: '0x135b14f975abd62b:0x20e85b6f8fd51d9d', label: "V2F4+VJW Synagogue - Basilica, Archeological Remains, Sarandë, Albania" },
+  'saranda-promenade': { id: 'ChIJQ530fQgVWxMRkJA1QulADU0', point: '39.8734834,20.0104313', feature: '0x135b15087df49d43:0x4d0d40e942359090', label: "V2F6+95V Saranda Promenade, Shëtitorja Naim Frashëri, Sarandë, Albania" },
+  'mirror-beach': { id: 'ChIJ29CbAAVrWxMR3o2jaGiRQqs', point: '39.8042324,20.0050401', feature: '0x135b6b05009bd0db:0xab42916868a38dde', label: "Plazhi i Pasqyrave, SH81, Albania" },
+  'monastery-beach': { id: 'ChIJa3eeRxdrWxMR6p4XnbEtl3A', point: '39.8132625,20.0106552', feature: '0x135b6b17479e776b:0x70972db19d179eea', label: "Plazhi i Manastirit, Saranda, SH81, Albania" },
+  'borsh-castle': { id: 'ChIJyfk_n4cjWxMRnmcJpP-o8_Q', point: '40.069753,19.856094', feature: '0x135b23879f3ff9c9:0xf4f3a8ffa409679e', label: "3V94+WC5 The Castle of Borsh, Borsh, Albania" },
+  'borsh-beach': { id: 'ChIJf3f8YaAkWxMR7F-n7K3MQf0', point: '40.0440696,19.8549776', feature: '0x135b24a061fc777f:0xfd41ccadeca75fec', label: "Plazhi i Borshit, Albania" },
+  'old-qeparo': { id: 'ChIJlfs_ZislWxMRjckivio9eqs', point: '40.0683216,19.8268842', feature: '0x135b252b663ffb95:0xab7a3d2abe22c98d', label: "3R9G+8QC Qeparo i Sipërm, Qeparo Fshat, Albania" },
+  'himara-castle': { id: 'ChIJeZzYzDAvWxMR_oGPFjO58x4', point: '40.1179831,19.7316294', feature: '0x135b2f30ccd89c79:0x1ef3b933168f81fe', label: "4P8J+RR3 Himara Castle, SH8, Himara, Albania" },
+  'livadhi-beach': { id: 'ChIJW1s6Pj0vWxMR_eUq_gjYfbs', point: '40.1075701,19.7253121', feature: '0x135b2f3d3e3a5b5b:0xbb7dd808fe2ae5fd', label: "Livadi Beach, Albania" },
+  'jale-beach': { id: 'ChIJv1WcddAuWxMRbCVJCzUdhmM', point: '40.1195951,19.7016888', feature: '0x135b2ed0759c55bf:0x63861d350b49256c', label: "Jale Beach, Albania" },
+  'gjipe-beach': { id: 'ChIJC9sEL68uWxMRFdGRAWrSAgQ', point: '40.1269522,19.6704407', feature: '0x135b2eaf2f04db0b:0x402d26a0191d115', label: "Gjipe Beach, Albania" },
+  'dhermi-old-village': { id: 'ChIJ69gTuMArWxMR6t6MKDJ0C0M', point: '40.1509656,19.6416121', feature: '0x135b2bc0b813d8eb:0x430b7432288cdeea', label: "Dhërmi, Albania" },
+  'vuno-village': { id: 'ChIJjXHP4DkpWxMRnI3VTSkJ3Wk', point: '40.1413075,19.6929466', feature: '0x135b2939e0cf718d:0x69dd09294dd58d9c', label: "Vuno, Albania" },
+  'llogara-pass': { id: 'ChIJOQSF628rWxMRlK3SdP91-LE', point: '40.215042,19.5790938', feature: '0x135b2b6feb850439:0xb1f875ff74d2ad94', label: "Llogara Pass, SH8, Llogara, Albania" },
+  'zekate-house': { id: 'ChIJ8V7pC8kcWxMREyyYgfjHM4o', point: '40.0747731,20.1325058', feature: '0x135b1cc90be95ef1:0x8a33c7f881982c13', label: "Zekate house & outdoor cozy bar, Rruga Bashkim Kokona, Gjirokastër, Albania" },
+  'skenduli-house': { id: 'ChIJH2r8wcscWxMRFukcY_ad_wc', point: '40.0753513,20.1352613', feature: '0x135b1ccbc1fc6a1f:0x7ff9df6631ce916', label: "34GP+44R Skënduli House, Rruga Palorto, Gjirokastër, Albania" },
+  'gjirokaster-ethnographic-museum': { id: 'ChIJbQaU5sscWxMRbsqaOwVEjzI', point: '40.0755919,20.134899', feature: '0x135b1ccbe694066d:0x328f44053b9aca6e', label: "Ethnographic Museum, Gjirokastër, Albania" },
+  'gjirokaster-cold-war-tunnel': { id: 'ChIJ-ZrUrjQDWxMR56228ZqasRM', point: '40.0746553,20.140837', feature: '0x135b0334aed49af9:0x13b19a9af1b6ade7', label: "Cold War Tunnel, Rruga Gjin Zenebisi, Gjirokastër, Albania" },
+  'antigonea-archaeological-park': { id: 'ChIJjxeL4ToCWxMRn4js_7hTtHk', point: '40.0876047,20.2217894', feature: '0x135b023ae18b178f:0x79b453b8ffec889f', label: "Archaeological Park of Antigona, Gjirokastër, 6017, Albania" },
+  'hadrianopolis': { id: 'ChIJAQBATC0EWxMRQYFpETq402Y', point: '39.99653,20.2246747', feature: '0x135b042d4c400001:0x66d3b83a11698141', label: "X6WF+JV7 Hadrianopolis Ancient Theater, Sofratikë 6005, Albania" },
+  'labove-church': { id: 'ChIJC3PLEE4AWxMRFWkvxs49uek', point: '40.073706,20.2902862', feature: '0x135b004e10cb730b:0xe9b93dcec62f6915', label: "37FR+F4M Church of the Nativity of the Theotokos, Labovë e Poshtme, Albania" },
+};
 type Locale = 'sq'|'en'|'zh';
 type Params = Promise<{locale:string;slug:string}>;
 export function generateStaticParams() {return (['sq','en','zh'] as const).flatMap(locale=>nearbySlugs.map(slug=>({locale,slug})));}
@@ -18,8 +42,14 @@ export default async function NearbyPage({params}:{params:Params}){
   const sitePhotoLabel=locale==='zh'?'景点实景':locale==='sq'?'Pamje nga vendi':'Photograph of the attraction';
   const otherViewLabel=locale==='zh'?'其他实景角度':locale==='sq'?'Pamje tjetër nga vendi':'Additional view of the attraction';
   const nearbyLabel=locale==='zh'?'周边景点':locale==='sq'?'Vende pranë':'Nearby attractions';
-  const maps=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(asset.query)}`;
-  const directions=`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(asset.query)}`;
+  const pin = mapPins[slug];
+  const target = encodeURIComponent(pin?.point ?? asset.query);
+  const maps = `https://www.google.com/maps/search/?api=1&query=${target}${pin ? '&query_place_id=' + pin.id : ''}`;
+  const directions = `https://www.google.com/maps/dir/?api=1&destination=${target}${pin ? '&destination_place_id=' + pin.id : ''}`;
+  const [lat, lng] = pin?.point.split(',') ?? [];
+  const embed = pin
+    ? `https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d2500!2d${lng}!3d${lat}!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s${pin.feature}!2s${encodeURIComponent(pin.label)}!5e0!3m2!1s${locale}!2sal`
+    : `https://maps.google.com/maps?q=${target}&z=15&output=embed`;
   const basics=locale==='zh'?['城市／区域','景点类型','Google 地图位置','出行前须知','推荐游览方式','住宿与行程搭配']:locale==='sq'?['Qyteti / zona','Lloji i vendit','Vendndodhja në Google Maps','Para vizitës','Mënyra e vizitës','Qëndrimi dhe itinerari']:['City / area','Attraction type','Google Maps listing','Before you go','Suggested experience','Staying nearby'];
   const detailNotes=locale==='zh'?['以景点单独的开放通知、门票和现场标识为准。','按下方编号路线游览；穿适合当地路面与天气的鞋。','可将此景点安排为独立停靠点，在所属城镇选择住宿；出发前核实返程交通。']:locale==='sq'?['Shihni njoftimet e vendit për orarin, biletat dhe hyrjen.','Ndiqni itinerarin më poshtë; zgjidhni këpucë sipas terrenit dhe motit.','Planifikojeni si ndalesë më vete; kontrolloni kthimin dhe akomodimin në qytetin përkatës.']:['Use this site’s own access, admission and visitor notices.','Follow the numbered route below and wear footwear suitable for the terrain and weather.','Plan this as a distinct stop, with accommodation in its nearby town and return transport checked in advance.'];
   const reviewsLabel=locale==='zh'?'游客评分与评价':locale==='sq'?'Vlerësime nga vizitorët':'Visitor ratings and reviews';
@@ -44,7 +74,7 @@ export default async function NearbyPage({params}:{params:Params}){
       <section className="rounded-2xl p-6" style={{background:'var(--bg-secondary)'}}><h2 className="font-display text-2xl font-semibold mb-3">{labels.stay}</h2><p className="leading-8">{visit.stay}</p></section>
       <section><h2 className="font-display text-2xl font-semibold mb-5">{headings[6]}</h2>{p.faq.map(([q,a])=><div className="border-b py-4" style={{borderColor:'var(--border-color)'}} key={q}><h3 className="font-semibold mb-2">{q}</h3><p className="leading-7">{a}</p></div>)}</section>
       <section className="p-6 rounded-2xl" style={{background:'var(--bg-secondary)'}}><h2 className="font-display text-2xl font-semibold mb-3">{reviewsLabel}</h2><p className="leading-8">{labels.ratingNote} {reviewsNote}</p><a href={maps} target="_blank" rel="noopener noreferrer" className="underline inline-block mt-4">Google Maps — {p.name} ↗</a></section>
-      <section><h2 className="font-display text-2xl font-semibold mb-3">{headings[7]}</h2>{expansion ? <iframe className="w-full max-w-3xl aspect-[4/3] rounded-2xl mb-4" src={`https://maps.google.com/maps?q=${encodeURIComponent(asset.query)}&z=15&output=embed`} title={`${headings[7]} · ${p.name}`} loading="lazy" referrerPolicy="strict-origin-when-cross-origin"/> : <p className="mb-4">{p.access}</p>}<div className="flex flex-wrap gap-5"><a href={maps} target="_blank" rel="noopener noreferrer" className="underline">Google Maps — {p.name} ↗</a><a href={directions} target="_blank" rel="noopener noreferrer" className="underline">{locale==='zh'?'导航至本景点':locale==='sq'?'Navigo te ky vend':'Directions to this attraction'} ↗</a></div></section>
+      <section><h2 className="font-display text-2xl font-semibold mb-3">{headings[7]}</h2>{expansion ? <iframe className="w-full max-w-3xl aspect-[4/3] rounded-2xl mb-4" src={embed} title={`${headings[7]} · ${p.name}`} loading="lazy" referrerPolicy="strict-origin-when-cross-origin"/> : <p className="mb-4">{p.access}</p>}<div className="flex flex-wrap gap-5"><a href={maps} target="_blank" rel="noopener noreferrer" className="underline">Google Maps — {p.name} ↗</a><a href={directions} target="_blank" rel="noopener noreferrer" className="underline">{locale==='zh'?'导航至本景点':locale==='sq'?'Navigo te ky vend':'Directions to this attraction'} ↗</a></div></section>
       <section><h2 className="font-display text-2xl font-semibold mb-5">{headings[8]}</h2><div className="grid md:grid-cols-2 gap-4">{nearbySlugs.filter(s=>s!==slug).map(s=><a className="p-5 rounded-xl hover:underline" style={{background:'var(--bg-secondary)'}} href={`/${locale}/nearby/${s}`} key={s}>{nearby[locale as Locale][s].name} →</a>)}</div></section>
     </div><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'TouristAttraction',name:p.name,description:p.about,url:`${siteConfig.baseUrl}/${locale}/nearby/${slug}`,image:asset.image,hasMap:maps,address:{'@type':'PostalAddress',addressCountry:'AL'}})}}/></main><Footer/></>;
 }
