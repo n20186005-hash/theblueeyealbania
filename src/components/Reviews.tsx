@@ -1,3 +1,4 @@
+import { siteConfig } from '@/config/site';
 import { useTranslations, useMessages } from 'next-intl';
 
 function Stars({ count }: { count: number }) {
@@ -29,7 +30,7 @@ export default function Reviews() {
     text: string;
   }>;
 
-  const mapsLink = messages?.hero?.mapsLink || 'https://maps.app.goo.gl/j7NviAtfiX9cDXip9';
+  const mapsLink = siteConfig.mapsUrl;
 
   return (
     <section id="reviews" className="section-padding">

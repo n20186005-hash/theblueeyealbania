@@ -1,9 +1,10 @@
+import { siteConfig } from '@/config/site';
 import { useTranslations } from 'next-intl';
 
 export default function Hero() {
   const t = useTranslations('hero');
 
-  const mapsLink = t('mapsLink') || 'https://maps.app.goo.gl/j7NviAtfiX9cDXip9';
+  const mapsLink = siteConfig.mapsUrl;
 
   return (
     <section className="relative min-h-screen flex items-end pb-16 sm:pb-24 overflow-hidden">

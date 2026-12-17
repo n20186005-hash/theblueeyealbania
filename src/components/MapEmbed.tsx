@@ -1,11 +1,9 @@
 import { useTranslations } from 'next-intl';
-import { useMessages } from 'next-intl';
 import { siteConfig } from '@/config/site';
 
 export default function MapEmbed() {
   const t = useTranslations('mapSection');
-  const messages = useMessages() as any;
-  const mapsLink = messages?.hero?.mapsLink || siteConfig.mapsUrl;
+  const mapsLink = siteConfig.mapsUrl;
 
   return (
     <section id="map" className="section-padding" style={{ background: 'var(--bg-secondary)' }}>

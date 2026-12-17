@@ -19,8 +19,7 @@
     "rating": "4.4",
     "reviewCount": "17,583 reviews",
     "type": "Nature Reserve",
-    "openMaps": "View on Google Maps",
-    "mapsLink": "https://maps.app.goo.gl/j7NviAtfiX9cDXip9"
+    "openMaps": "Open parking in Google Maps"
   },
   "intro": {
     "title": "Discover The Blue Eye",
@@ -716,14 +715,14 @@
       "Forest path",
       "Tranquil environment"
     ],
-    "viewAll": "View on Google Maps",
+    "viewAll": "Open parking in Google Maps",
     "showAll": "View All Photos",
     "showLess": "Show Less"
   },
   "reviews": {
     "title": "Visitor Reviews",
     "declaration": "Reviews can be viewed via Google Maps.",
-    "moreReviews": "View more reviews on Google Maps",
+    "moreReviews": "Open parking in Google Maps",
     "items": [
       {
         "name": "Sarah J.",
@@ -778,7 +777,7 @@
   "mapSection": {
     "title": "Map Location",
     "subtitle": "Sarande SHA22, Saranda 9701 Albania",
-    "openMaps": "View on Google Maps"
+    "openMaps": "Open parking in Google Maps"
   },
   "footer": {
     "brandName": "The Blue Eye",
