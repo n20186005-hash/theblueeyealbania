@@ -24,7 +24,8 @@ export default async function GuidePage({ params }: { params: Params }) {
   const agencyLabel = locale === 'zh' ? '阿尔巴尼亚国家旅游局' : locale === 'sq' ? 'Agjencia Kombëtare e Turizmit' : 'Albanian National Tourism Agency';
   const countryLabel = locale === 'zh' ? '阿尔巴尼亚' : locale === 'sq' ? 'Shqipëri' : 'Albania';
   const labels = sectionLabels[locale as Locale];
-  const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Syri i Kaltër Blue Eye Muzinë Albania')}`;
+  const maps = siteConfig.mapsUrl;
+  const parking = locale === 'sq' ? 'Parkimi' : locale === 'zh' ? '停车场' : 'Parking';
   const related = guideSlugs.filter(s => s !== slug);
   const photo = `/gallery/the-blue-eye-${slug === 'tickets' ? '02' : slug === 'saranda-transport' ? '06' : slug === 'opening-hours' ? '11' : '14'}.jpg`;
   const url = `${siteConfig.baseUrl}/${locale}/guides/${slug}`;
@@ -38,7 +39,7 @@ export default async function GuidePage({ params }: { params: Params }) {
           <h1 className="font-display text-4xl md:text-5xl font-bold mt-5 mb-4">{g.title}</h1>
           <p className="text-xl mb-5" style={{ color: 'var(--text-secondary)' }}>{g.subtitle}</p>
           <p className="leading-8 max-w-3xl">{g.intro}</p>
-          <div className="flex flex-wrap gap-3 mt-6"><a href={maps} target="_blank" rel="noopener noreferrer" className="rounded-full px-5 py-3 text-white" style={{ background: 'var(--accent)' }}>Google Maps ↗</a><a href={`/${locale}#explore-guides`} className="rounded-full px-5 py-3 border" style={{ borderColor: 'var(--border-color)' }}>{locale === 'zh' ? '更多指南' : locale === 'sq' ? 'Udhëzues të tjerë' : 'More guides'}</a></div>
+          <div className="flex flex-wrap gap-3 mt-6"><a href={maps} target="_blank" rel="noopener noreferrer" className="rounded-full px-5 py-3 text-white" style={{ background: 'var(--accent)' }}>Google Maps — {parking} ↗</a><a href={`/${locale}#explore-guides`} className="rounded-full px-5 py-3 border" style={{ borderColor: 'var(--border-color)' }}>{locale === 'zh' ? '更多指南' : locale === 'sq' ? 'Udhëzues të tjerë' : 'More guides'}</a></div>
         </div>
       </section>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-12">
@@ -48,7 +49,7 @@ export default async function GuidePage({ params }: { params: Params }) {
         <section><h2 className="font-display text-2xl font-semibold mb-5">{labels[3]}</h2><ol className="space-y-3">{g.route.map((x,i)=><li className="flex gap-4 items-start leading-7" key={i}><span className="rounded-full shrink-0 w-8 h-8 flex items-center justify-center text-white" style={{ background: 'var(--accent)' }}>{i+1}</span>{x}</li>)}</ol></section>
         <section className="rounded-2xl p-6" style={{ background: 'var(--bg-secondary)' }}><h2 className="font-display text-2xl font-semibold mb-3">{labels[4]}</h2><p className="leading-8">{g.photo}</p></section>
         <section><h2 className="font-display text-2xl font-semibold mb-5">{labels[5]}</h2><div className="space-y-4">{g.faqs.map(([q,a])=><div key={q} className="border-b pb-4" style={{ borderColor: 'var(--border-color)' }}><h3 className="font-semibold mb-2">{q}</h3><p className="leading-7">{a}</p></div>)}</div></section>
-        <section><h2 className="font-display text-2xl font-semibold mb-3">{labels[6]}</h2><p className="mb-4">Syri i Kaltër · Muzinë · {countryLabel}</p><a href={maps} className="underline" target="_blank" rel="noopener noreferrer">Google Maps — Syri i Kaltër ↗</a></section>
+        <section><h2 className="font-display text-2xl font-semibold mb-3">{labels[6]}</h2><p className="mb-4">Syri i Kaltër · Muzinë · {countryLabel}</p><a href={maps} className="underline" target="_blank" rel="noopener noreferrer">Google Maps — {parking} ↗</a></section>
         <section><h2 className="font-display text-2xl font-semibold mb-5">{locale === 'zh' ? '继续探索蓝眼泉' : locale === 'sq' ? 'Eksploroni më tej' : 'Explore more guides'}</h2><div className="grid md:grid-cols-3 gap-4">{related.map(s=><a key={s} href={`/${locale}/guides/${s}`} className="rounded-xl p-5 hover:underline" style={{ background: 'var(--bg-secondary)' }}>{guides[locale as Locale][s].title} →</a>)}</div></section>
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify([{ '@context':'https://schema.org', '@type':'Article', headline:g.title, description:g.intro, inLanguage:hreflangLocale[locale], mainEntityOfPage:url, dateModified:'2026-11-19' }, faqSchema])}} />

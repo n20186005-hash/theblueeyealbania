@@ -19,8 +19,7 @@
     "rating": "4.4",
     "reviewCount": "17,583 条评价",
     "type": "自然保护区",
-    "openMaps": "在Google地图上查看位置",
-    "mapsLink": "https://maps.app.goo.gl/j7NviAtfiX9cDXip9"
+    "openMaps": "在 Google 地图上查看停车场"
   },
   "intro": {
     "title": "探索 The Blue Eye",
@@ -716,14 +715,14 @@
       "森林小径",
       "宁静的环境"
     ],
-    "viewAll": "在Google地图上查看位置",
+    "viewAll": "在 Google 地图上查看停车场",
     "showAll": "显示完整照片",
     "showLess": "收起照片"
   },
   "reviews": {
     "title": "游客评价",
     "declaration": "评价信息可通过Google地图查看。",
-    "moreReviews": "在Google地图上查看位置",
+    "moreReviews": "在 Google 地图上查看停车场",
     "items": [
       {
         "name": "Sarah J.",
@@ -778,7 +777,7 @@
   "mapSection": {
     "title": "地图位置",
     "subtitle": "Sarande SHA22, Saranda 9701 阿尔巴尼亚",
-    "openMaps": "在Google地图上查看位置"
+    "openMaps": "在 Google 地图上查看停车场"
   },
   "footer": {
     "brandName": "The Blue Eye",

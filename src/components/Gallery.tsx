@@ -1,5 +1,6 @@
 'use client';
 
+import { siteConfig } from '@/config/site';
 import { useTranslations, useMessages } from 'next-intl';
 import { useState, useCallback } from 'react';
 
@@ -47,7 +48,7 @@ export default function Gallery() {
   const openLightbox = () => setIsLightboxOpen(true);
   const closeLightbox = () => setIsLightboxOpen(false);
 
-  const mapsLink = messages?.hero?.mapsLink || 'https://maps.app.goo.gl/s9TJ3BS1FCPETXSe6';
+  const mapsLink = siteConfig.mapsUrl;
 
   return (
     <>

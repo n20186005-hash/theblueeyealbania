@@ -14,9 +14,9 @@ export const siteConfig = {
   } as Record<string, string>,
   // Default locale: Albanian (sq); visitors can switch to Chinese (zh) / English (en).
   defaultLocale: 'sq' as const,
-  mapsUrl: 'https://maps.app.goo.gl/j7NviAtfiX9cDXip9',
+  mapsUrl: 'https://maps.app.goo.gl/3XVGYjBRf44bno43A',
   mapsEmbedSrc:
-    'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d5442.452395684582!2d20.1874873!3d39.921581!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x135b0f01c1bca3b5%3A0x4b23574d1579d66b!2sThe%20Blue%20Eye!5e1!3m2!1szh-CN!2s!4v1788180080932!5m2!1szh-CN!2s',
+    'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d5442.452395684582!2d20.1816077!3d39.9167988!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x135b0f031e3fc9eb%3A0x75d74aff20452ac9!2sThe%20Blue%20Eye%20Parking%20Place!5e1!3m2!1szh-CN!2s!4v1788180080932!5m2!1szh-CN!2s',
   coordinates: {
     latitude: 39.921581,
     longitude: 20.1874873,

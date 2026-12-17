@@ -19,8 +19,7 @@
     "rating": "4.4",
     "reviewCount": "17,583 vlerësime",
     "type": "Rezervë Natyrore",
-    "openMaps": "Shiko në Google Maps",
-    "mapsLink": "https://maps.app.goo.gl/j7NviAtfiX9cDXip9"
+    "openMaps": "Shiko parkimin në Google Maps"
   },
   "intro": {
     "title": "Zbuloni Syrin e Kaltër",
@@ -716,14 +715,14 @@
       "Shtegu i pyllit",
       "Mjedis i qetë"
     ],
-    "viewAll": "Shiko në Google Maps",
+    "viewAll": "Shiko parkimin në Google Maps",
     "showAll": "Shfaq të gjitha fotot",
     "showLess": "Shfaq më pak"
   },
   "reviews": {
     "title": "Vlerësimet e Vizitorëve",
     "declaration": "Vlerësimet mund të shikohen përmes Google Maps.",
-    "moreReviews": "Shiko më shumë vlerësime në Google Maps",
+    "moreReviews": "Shiko parkimin në Google Maps",
     "items": [
       {
         "name": "Sarah J.",
@@ -778,7 +777,7 @@
   "mapSection": {
     "title": "Vendndodhja në Hartë",
     "subtitle": "Sarande SHA22, Saranda 9701 Shqipëri",
-    "openMaps": "Shiko në Google Maps"
+    "openMaps": "Shiko parkimin në Google Maps"
   },
   "footer": {
     "brandName": "The Blue Eye",
